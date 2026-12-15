@@ -15,3 +15,7 @@ Open `index.html` in a browser to view the portfolio.
 Stylesheets and scripts remain in their original order in `index.html` to preserve overrides and execution timing. Some bundled components include their own internal styles and data URLs; these stay inside their bundles.
 
 To edit a feature, start with its matching CSS or JavaScript file. Small inline presentation attributes remain with the HTML elements they describe.
+
+## Vercel / Next.js hosting
+
+Run `npm install` and `npm run dev` locally, or `npm run build` for deployment. The preparation script copies the root HTML, CSS, scripts, and assets into Next.js's `public/` directory. A rewrite serves `portfolio.html` at `/` before the previous React homepage. Keep editing the root files; the copies in `public/` are generated and ignored by Git.
