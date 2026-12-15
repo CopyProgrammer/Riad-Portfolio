@@ -1,40 +1,17 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Riad Portfolio
 
-## Getting Started
+Open `index.html` in a browser to view the portfolio.
 
-First, run the development server:
+## Files
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `index.html`: page content and links to styles and scripts.
+- `css/`: styles grouped by page feature. `base.css` and `theme.css` provide the foundational styles; the other files contain feature styles and later overrides.
+- `js/intro-film.js`: introduction dialog and animation controls.
+- `js/animated-borders.js`: animated section borders.
+- `js/about-portrait.js`: portrait visibility animation.
+- `js/*-bundle.js`: existing compiled components and their bundled dependencies, formatted for reading. These include the introduction, background, portfolio interactions, and contact banner. The original uncompiled React source is not present in this project.
+- `assets/`: extracted images, fonts, and CV PDF. Numbered names keep each original asset distinct.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Stylesheets and scripts remain in their original order in `index.html` to preserve overrides and execution timing. Some bundled components include their own internal styles and data URLs; these stay inside their bundles.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-# devis-next
-# devis-next
-# devis-nextjs
-# devis-nextjs
+To edit a feature, start with its matching CSS or JavaScript file. Small inline presentation attributes remain with the HTML elements they describe.

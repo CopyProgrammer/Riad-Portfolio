@@ -1,0 +1,39 @@
+nav.bar {
+  background: linear-gradient(105deg, #301b1dfc, #472326fa 65%, #351b20fc);
+  color: #fff9ec;
+  border-color: #643b3b;
+  box-shadow:
+    0 6px 22px #36171b26,
+    inset 0 1px #ffffff15;
+}
+nav.bar a {
+  color: #fff9ef;
+}
+nav.bar a:hover,
+nav.bar a[aria-current] {
+  color: #ffce9f;
+}
+nav.bar .logo[aria-current] {
+  box-shadow: inset 0 -2px #ffce9f;
+}
+nav.bar svg path:first-child {
+  fill: #fff6e6;
+}
+nav.bar svg path:nth-child(2) {
+  fill: #ffb77f;
+}
+nav.bar svg path:last-child {
+  stroke: #ffb77f;
+}
+nav.bar .pill {
+  border-color: #f5d6ba85;
+}
+nav.bar .pill:hover,
+nav.bar .pill[aria-current] {
+  background: #ffdfbf;
+  color: #351b20;
+}
+nav.bar a:focus-visible {
+  outline: 2px solid #ffce9f;
+  outline-offset: 3px;
+}

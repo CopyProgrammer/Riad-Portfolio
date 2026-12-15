@@ -1,0 +1,39 @@
+.hero h3 {
+  font-size: clamp(18px, 1.65vw, 30px);
+  line-height: 1.4;
+}
+.hero a {
+  white-space: nowrap;
+  display: inline-block;
+  margin-bottom: 9px;
+}
+.hero .cv {
+  margin-left: 20px;
+  color: #85382b;
+}
+#about h2 {
+  font-size: 4vw;
+  margin-bottom: 22px;
+}
+#about p + p {
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .hero .cv {
+    margin: 8px 0;
+    display: block;
+  }
+  #about h2 {
+    font-size: clamp(28px, 5vw, 42px);
+  }
+}
+@media (max-width: 760px) {
+  .hero .cv {
+    display: inline-block;
+    margin-left: 10px;
+  }
+  .hero .gold {
+    display: block;
+    width: fit-content;
+  }
+}

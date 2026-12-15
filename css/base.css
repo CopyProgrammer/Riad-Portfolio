@@ -1,0 +1,419 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  --gold: #ffb33e;
+}
+body {
+  margin: 0;
+  background: #09090c;
+  color: #faf8f4;
+  font:
+    16px Arial,
+    sans-serif;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  transition: 0.3s;
+}
+a:hover,
+button:hover,
+em {
+  color: var(--gold);
+}
+header,
+section,
+footer {
+  padding: 7vw;
+  border-bottom: 1px solid #ffffff26;
+}
+header {
+  height: 100svh;
+  min-height: 660px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+nav,
+.base,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2vw;
+}
+nav,
+.base {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  font-size: 15px;
+}
+nav {
+  top: 30px;
+}
+.base {
+  bottom: 32px;
+}
+.logo {
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+em {
+  font-style: normal;
+}
+.pill,
+button {
+  display: inline-block;
+  border: 1px solid #ffffff60;
+  border-radius: 40px;
+  padding: 14px 23px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.gold,
+.pill:hover {
+  color: #09090c;
+  background: var(--gold);
+  border-color: transparent;
+}
+.gold:hover {
+  background: white;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url(../assets/asset-01.webp) 0 0 / cover;
+  width: max(68vw, 92vh);
+  height: max(91vw, 123vh);
+  left: 75%;
+  top: 40%;
+  transform: translate(-46%, -31%) translateY(var(--shift, 0px));
+  mask-image:
+    linear-gradient(90deg, transparent, #000 37%),
+    linear-gradient(transparent, #000 28%);
+  mask-composite: intersect;
+}
+header:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      0deg,
+      #09090c 0%,
+      transparent 36%,
+      transparent 75%,
+      #09090ce0
+    ),
+    linear-gradient(90deg, #09090c 26%, transparent 67%);
+}
+small,
+.base {
+  font: 12px monospace;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+small {
+  color: var(--gold);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(130px, 15vw, 260px);
+  line-height: 1;
+  letter-spacing: -0.09em;
+  margin-left: -0.055em;
+}
+h2 {
+  font-size: clamp(44px, 6vw, 105px);
+  letter-spacing: -0.065em;
+  margin: 20px 0 48px;
+}
+h3 {
+  font-size: clamp(24px, 2.5vw, 44px);
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  margin: 18px 0;
+}
+p {
+  color: #c0bec2;
+  line-height: 1.6;
+  max-width: 54ch;
+}
+.intro p {
+  margin: 0 0 30px;
+}
+.intro a {
+  margin-right: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+}
+.pic {
+  overflow: hidden;
+  aspect-ratio: 1.65;
+  background: #16161a;
+  position: relative;
+}
+.pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.7s;
+}
+article:hover img {
+  transform: scale(1.06);
+}
+article {
+  transition: 0.65s;
+}
+article a,
+section p a {
+  color: var(--gold);
+  display: inline-block;
+  margin: 18px 18px 0 0;
+}
+.job {
+  border-top: 1px solid #444;
+  padding: 32px 0;
+  display: grid;
+  grid-template-columns: 24% 1fr;
+}
+.job h3 {
+  margin-top: 0;
+}
+summary {
+  cursor: pointer;
+  padding: 24px 0;
+  font-size: 23px;
+}
+details {
+  border-top: 1px solid #444;
+}
+details img {
+  width: min(100%, 500px);
+  margin: 20px 0;
+}
+footer h2 {
+  font-size: 7vw;
+}
+canvas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 32%;
+  z-index: -1;
+  opacity: 0.56;
+}
+#dot {
+  position: fixed;
+  border: 1px solid var(--gold);
+  border-radius: 100%;
+  width: 27px;
+  height: 27px;
+  pointer-events: none;
+  translate: -50% -50%;
+  transition: scale 0.2s;
+  z-index: 5;
+}
+body:has(:is(a, summary, button):hover) #dot {
+  scale: 1.6;
+}
+#progress {
+  position: fixed;
+  top: 0;
+  height: 3px;
+  background: var(--gold);
+  z-index: 6;
+}
+.hide {
+  opacity: 0;
+  transform: translateY(32px);
+}
+.still .hide {
+  opacity: 1;
+  transform: none;
+}
+.still * {
+  transition: none !important;
+}
+.still {
+  scroll-behavior: auto;
+}
+.still #dot {
+  display: none;
+}
+@media (max-width: 760px) {
+  .links,
+  #dot {
+    display: none;
+  }
+  header {
+    align-items: flex-end;
+    padding-bottom: 92px;
+    min-height: 720px;
+  }
+  .photo {
+    left: 50%;
+    width: 135vw;
+    height: 180vw;
+    top: 27%;
+    mask-image: linear-gradient(
+      transparent,
+      #000 22%,
+      black 45%,
+      transparent 75%
+    );
+  }
+  header:before {
+    background: linear-gradient(transparent 28%, #09090cd9 55%, #09090c 76%);
+  }
+  .intro h1 {
+    font-size: 100px;
+  }
+  .intro h3 {
+    font-size: 5.6vw;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .grid,
+  .job {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  section,
+  footer {
+    padding: 64px 7vw;
+  }
+  .base,
+  small {
+    font-size: 10px;
+  }
+  .pill,
+  button {
+    padding: 12px 15px;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  footer h2 {
+    font-size: 8vw;
+  }
+  nav {
+    top: 18px;
+  }
+  canvas {
+    opacity: 0.3;
+  }
+}
+
+html {
+  --gold: #214fd8;
+}
+body {
+  background: #fafaf7;
+  color: #112343;
+}
+header,
+section,
+footer,
+.job,
+details {
+  border-color: #d4dbe4;
+}
+header:before {
+  display: none;
+}
+header {
+  background: linear-gradient(115deg, #fcfcf8 36%, #e8f1ff);
+  isolation: isolate;
+}
+.photo {
+  left: auto;
+  right: 8%;
+  top: 17%;
+  height: 68%;
+  width: 36%;
+  background-position: center 65%;
+  mask-image: none;
+  transform: translateY(calc(var(--shift, 0px) * 0.3));
+  border-radius: 50% 50% 8px 8px;
+  box-shadow: 12px 12px #c7d8ff;
+  z-index: -1;
+}
+p {
+  color: #465670;
+}
+.pill,
+button {
+  border-color: #8795ac;
+}
+.gold,
+.pill:hover {
+  background: #2351e0;
+  color: white;
+}
+.gold:hover {
+  background: #112343;
+}
+canvas {
+  height: 23%;
+  opacity: 0.38;
+}
+#progress {
+  background: #2351e0;
+}
+.logo {
+  display: flex;
+}
+footer {
+  background: #edf3ff;
+}
+@media (max-width: 760px) {
+  .photo {
+    top: 12%;
+    width: 60%;
+    height: 36%;
+    right: 20%;
+    box-shadow: 6px 6px #c7d8ff;
+  }
+  .intro h1 {
+    font-size: min(21vw, 10vh);
+  }
+  .intro h3 {
+    margin: 12px 0;
+  }
+  .intro p {
+    margin-bottom: 18px;
+  }
+  .intro a {
+    margin-right: 10px;
+  }
+  header {
+    padding-bottom: 100px;
+  }
+  canvas {
+    height: 13%;
+  }
+  .logo svg {
+    width: 40px;
+  }
+}

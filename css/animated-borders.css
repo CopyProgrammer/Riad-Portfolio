@@ -1,0 +1,40 @@
+body :is(header, section, footer) {
+  position: relative;
+  overflow: visible;
+}
+.edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  fill: none;
+  z-index: 2;
+}
+.edge rect {
+  rx: 29px;
+  ry: 29px;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  animation: trace 5s linear infinite;
+}
+.edge .halo {
+  filter: blur(4px);
+  stroke-width: 6;
+  opacity: 0.46;
+}
+@keyframes trace {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+body.freeze .edge rect {
+  animation-play-state: paused;
+}
+@media (max-width: 760px) {
+  .edge rect {
+    rx: 20px;
+    ry: 20px;
+  }
+}
