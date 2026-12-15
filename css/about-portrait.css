@@ -1,0 +1,36 @@
+.bioShot {
+  align-self: center;
+  width: min(95%, 510px);
+  margin: auto;
+  background: radial-gradient(ellipse, #e9cfc277, transparent 70%);
+}
+.bioShot img {
+  display: block;
+  width: 100%;
+  filter: grayscale(1) sepia(0.16);
+  mask-image: linear-gradient(black 80%, transparent);
+}
+@media (max-width: 760px) {
+  .bioShot {
+    width: 72%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bioShot.seen {
+    animation: appearBio 0.95s ease-out;
+  }
+  .bioShot.seen img {
+    animation: floatBio 5s ease-in-out infinite alternate;
+  }
+}
+@keyframes appearBio {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+}
+@keyframes floatBio {
+  to {
+    transform: translateY(-9px) scale(1.018);
+  }
+}

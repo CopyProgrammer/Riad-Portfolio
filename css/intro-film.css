@@ -1,0 +1,151 @@
+#film {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fafafa;
+  color: #1a1a1a;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+html:has(#film[open]) {
+  overflow: hidden;
+}
+#film[open] {
+  animation: lift 6.4s both;
+}
+#film .shot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  overflow: hidden;
+  animation: cut 1.65s var(--d, 0s) both;
+}
+.shot strong {
+  font-size: min(12vw, 20vh);
+  letter-spacing: -0.075em;
+  line-height: 1;
+  position: relative;
+  animation: zoom 1.7s var(--d, 0s) both;
+}
+.shot span {
+  position: relative;
+  font: 14px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  margin-bottom: 22px;
+}
+.shot:not(.end) svg,
+.shot .stillpic {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+.shot path {
+  stroke-dasharray: 1700;
+  animation: draw 1.35s ease-out both;
+}
+.shot .stillpic {
+  filter: brightness(0.4);
+  animation: zoom 2s var(--d) both;
+}
+#film .end {
+  animation: arrive 1.3s 4.45s both;
+  background: white;
+}
+.end img {
+  width: min(34vw, 30vh);
+  margin: auto;
+}
+#film .end strong {
+  font-size: clamp(21px, 4vw, 70px);
+  letter-spacing: -0.055em;
+  animation: none;
+}
+#film button,
+#film label {
+  position: absolute;
+  bottom: 5%;
+  right: 5%;
+  background: white;
+  color: #1a1a1a;
+  font: 14px Arial;
+  padding: 12px 18px;
+  border-radius: 40px;
+}
+#film label {
+  left: 5%;
+  right: auto;
+  font: 12px monospace;
+}
+#film i {
+  position: absolute;
+  bottom: 0;
+  height: 5px;
+  background: #2757ef;
+  width: 100%;
+  transform-origin: left;
+  animation: grow 6s linear both;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes lift {
+  0%,
+  91% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 100%);
+  }
+}
+@keyframes cut {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  14%,
+  94% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1700;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes zoom {
+  from {
+    transform: scale(1.2);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

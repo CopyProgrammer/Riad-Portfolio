@@ -1,0 +1,46 @@
+header {
+  isolation: isolate;
+  overflow: hidden;
+}
+#loom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  filter: invert(1) sepia(0.35);
+  mix-blend-mode: multiply;
+  opacity: 0.29;
+  mask-image: linear-gradient(transparent, #000 24%, #000 80%, transparent 99%);
+}
+#loom canvas {
+  position: static;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1;
+  display: block;
+}
+.hero > div {
+  background: radial-gradient(
+    ellipse at 34% 50%,
+    #fbfaf6 10%,
+    #fbfaf6cc 42%,
+    transparent 76%
+  );
+}
+#pause {
+  font: 12px var(--font-mono);
+  padding: 8px 12px;
+  border-color: #ccc;
+  margin-top: 18px;
+  display: block;
+  background: #fbfaf6;
+}
+#pause:hover {
+  background: #eeeae1;
+}
+@media (max-width: 760px) {
+  #loom {
+    opacity: 0.17;
+    width: 160%;
+  }
+}

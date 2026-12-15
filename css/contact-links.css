@@ -1,0 +1,9 @@
+#contact .row a.pill {
+  background: #85382b;
+  color: #fffaf0;
+  text-align: center;
+}
+#contact .row a.pill:hover,
+#contact .row a.pill:focus-visible {
+  background: #461f20;
+}

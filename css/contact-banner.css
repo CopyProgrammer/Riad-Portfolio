@@ -1,0 +1,116 @@
+.epcta {
+  --ink: #391d21;
+  --paper: #fff1da;
+}
+.epcta--paper {
+  --ink: #fff1da;
+  --paper: #391d21;
+}
+.epcta__link {
+  display: block;
+  position: relative;
+  text-decoration: none;
+}
+.epcta__face,
+.epcta__fill {
+  display: grid;
+  padding: 3vw 4vw;
+  gap: 3vw;
+  background: var(--ink);
+  color: var(--paper);
+}
+.epcta__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  color: var(--ink);
+  clip-path: circle(0% at var(--ex, 50%) var(--ey, 50%));
+  transition: clip-path 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.epcta__link[data-on] .epcta__fill {
+  clip-path: circle(145% at var(--ex, 50%) var(--ey, 50%));
+}
+.epcta__link:focus-visible {
+  outline: 3px solid #cb7745;
+  outline-offset: -5px;
+}
+.epcta__top,
+.epcta__details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.epcta__eyebrow {
+  font: 13px var(--font-mono, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.epcta__arrow {
+  width: clamp(52px, 6vw, 106px);
+  border: 1px solid;
+  border-radius: 50%;
+}
+.epcta__arrow svg {
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.2;
+  width: 100%;
+}
+.epcta__headline {
+  font: 400 8vw/1.06 var(--font-serif, Georgia);
+  letter-spacing: -0.055em;
+}
+.epcta__details {
+  border-top: 1px solid currentColor;
+  padding-top: 22px;
+  font-size: clamp(15px, 1.5vw, 26px);
+}
+footer#contact,
+footer#contact .epcta {
+  padding: 0;
+  overflow: hidden;
+}
+footer#contact .epcta {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#contact .row {
+  padding: 24px 4vw;
+}
+@media (max-width: 760px) {
+  .epcta__face,
+  .epcta__fill {
+    padding: 30px 6vw;
+    gap: 42px;
+  }
+  .epcta__headline {
+    font-size: 12vw;
+  }
+  .epcta__details {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .epcta__eyebrow {
+    font-size: 11px;
+  }
+  #contact .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    text-align: center;
+    font-size: 14px;
+  }
+}
+.epcta[data-motion="reduced"] .epcta__fill {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .epcta__fill {
+    transition: none;
+  }
+}

@@ -1,0 +1,22 @@
+.hero figure img {
+  border-radius: 0;
+  object-fit: contain;
+  aspect-ratio: 1;
+  transform: scaleX(-1);
+  filter: grayscale(1) sepia(0.16);
+  mask-image: linear-gradient(black 77%, transparent 100%);
+}
+.hero figure {
+  background: radial-gradient(ellipse, #ecd7c991, transparent 69%);
+}
+.hero figcaption {
+  margin-top: 0;
+}
+.hero {
+  padding: 3vw 0;
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 32px 0 20px;
+  }
+}
