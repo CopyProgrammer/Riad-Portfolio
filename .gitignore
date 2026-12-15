@@ -34,3 +34,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated from the editable standalone portfolio during dev/build
+/public/portfolio.html
+/public/css/
+/public/js/
+/public/assets/

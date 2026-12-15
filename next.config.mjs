@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async rewrites() {
+    return {
+      // Serve the standalone portfolio before the previous React homepage.
+      beforeFiles: [{ source: '/', destination: '/portfolio.html' }],
+    };
+  },
   async redirects() {
     return [
       {
